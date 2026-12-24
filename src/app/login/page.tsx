@@ -36,7 +36,7 @@ function LoginForm() {
     setError("");
     setUnconfirmedEmail("");
     if (configured === false) {
-      setError("Supabase credentials are not configured yet. Visit /setup to connect your database.");
+      setError("Sign-in is temporarily unavailable. Please contact the laboratory administrator.");
       return;
     }
 
@@ -55,6 +55,15 @@ function LoginForm() {
         } else {
           setError(signInErr.message);
         }
+        setLoading(false);
+        return;
+      }
+
+      const profileRes = await fetch("/api/profile");
+      const profileData = await profileRes.json().catch(() => null);
+      if (profileRes.ok && profileData?.profile?.role === "admin") {
+        await supabase.auth.signOut();
+        setError("Access denied: administrator accounts cannot sign in through this portal.");
         setLoading(false);
         return;
       }
