@@ -109,7 +109,7 @@ export function AppShell({
     { href: "/catalog", label: "Components", icon: Box, roles: ["student", "staff", "admin"] },
     { href: "/borrow", label: "Borrow & Loans", icon: ClipboardCheck, roles: ["student", "staff", "admin"] },
     { href: "/bookings", label: "Lab Bookings", icon: CalendarClock, roles: ["student", "staff", "admin"] },
-    { href: "/teams", label: "Project Teams", icon: Users, roles: ["student", "staff", "admin"] },
+    { href: "/teams", label: "Project Teams", icon: Users, roles: ["student"] },
     { href: "/maintenance", label: "Maintenance", icon: Wrench, roles: ["student", "staff", "admin"] },
     { href: "/reports", label: "Reports & Export", icon: FileBarChart2, roles: ["staff", "admin"] },
     { href: "/admin", label: "Admin Control", icon: Shield, roles: ["admin"] },

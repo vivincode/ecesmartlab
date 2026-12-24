@@ -25,6 +25,7 @@ export default async function TeamsPage() {
   ]);
 
   if (!profileRes.data) redirect("/login");
+  if (profileRes.data.role !== "student") redirect("/dashboard");
 
   return (
     <TeamsClient
