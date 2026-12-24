@@ -121,11 +121,7 @@ export function StudentRegisterCard({
 
       {configured === false && (
         <div className="mt-4 border-2 border-amber-700 bg-amber-50 p-3 text-xs font-bold text-amber-950">
-          Supabase is not connected yet. Configure <code>.env.local</code> first on{" "}
-          <Link href="/setup" className="underline">
-            /setup
-          </Link>
-          .
+          Registration is temporarily unavailable. Please contact the laboratory administrator.
         </div>
       )}
 

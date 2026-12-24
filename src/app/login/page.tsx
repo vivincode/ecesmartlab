@@ -138,11 +138,8 @@ function LoginForm() {
             <div className="mt-4 border-2 border-amber-700 bg-amber-50 p-3 text-xs font-bold text-amber-950">
               <div className="flex items-center gap-2">
                 <AlertTriangle className="h-4 w-4 shrink-0 text-amber-700" />
-                <span>Supabase environment variables are missing.</span>
+                <span>Sign-in is temporarily unavailable. Please contact the laboratory administrator.</span>
               </div>
-              <Link href="/setup" className="mt-1 inline-block font-mono underline">
-                Follow the setup guide →
-              </Link>
             </div>
           )}
 

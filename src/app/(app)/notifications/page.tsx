@@ -27,9 +27,9 @@ export default async function NotificationsPage() {
   return (
     <div className="space-y-6">
       <div className="border-b-2 border-slate-900 pb-4">
-        <MonoLabel>REALTIME ALERT HISTORY</MonoLabel>
+        <MonoLabel>ALERTS</MonoLabel>
         <h1 className="font-display mt-1 text-2xl font-black uppercase sm:text-3xl">
-          Notification Center
+          Notifications
         </h1>
       </div>
 

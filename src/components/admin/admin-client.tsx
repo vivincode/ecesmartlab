@@ -241,9 +241,9 @@ export function AdminClient({
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 border-b-2 border-slate-900 pb-4 sm:flex-row sm:items-end">
         <div>
-          <MonoLabel>ADMINISTRATOR CONTROL PLANE</MonoLabel>
+          <MonoLabel>ADMINISTRATION</MonoLabel>
           <h1 className="font-display mt-1 text-2xl font-black tracking-tight uppercase sm:text-3xl">
-            Institutional Governance &amp; Audit
+            Users, Labs &amp; Policies
           </h1>
         </div>
         <div className="inline-flex flex-wrap border-2 border-slate-900 bg-slate-100 p-1">

@@ -162,7 +162,7 @@ export function AppShell({
 
         <nav className="flex-1 space-y-1 p-3">
           <span className="mb-2 block px-2 font-mono text-[9px] font-black tracking-widest text-slate-400 uppercase">
-            OPERATIONS // WORKSPACE
+            NAVIGATION
           </span>
           {navItems.map((item) => {
             const Icon = item.icon;

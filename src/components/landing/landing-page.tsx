@@ -1,19 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import {
-  Activity,
-  AlertTriangle,
-  ArrowRight,
-  ChevronDown,
-  Cpu,
-  Layers,
-  Radio,
-  Wrench,
-  Zap,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ActionButton, BrutalCard, MonoLabel, StatusBadge } from "@/components/ui/primitives";
 import { StudentRegisterCard } from "@/components/auth/student-register-card";
 
@@ -43,90 +32,7 @@ interface LandingStats {
   }>;
 }
 
-const CATEGORIES = [
-  {
-    code: "CAT-01",
-    name: "Microcontrollers & SBCs",
-    examples: "Arduino Uno, ESP32-S3, Raspberry Pi 5",
-    icon: Cpu,
-  },
-  {
-    code: "CAT-02",
-    name: "Sensors & Modules",
-    examples: "RPLIDAR A1M8, BNO055 9-DOF IMU",
-    icon: Radio,
-  },
-  {
-    code: "CAT-03",
-    name: "Test & Measurement",
-    examples: "Rigol DS1054Z, Fluke 115 DMM, Logic Pro 8",
-    icon: Activity,
-  },
-  {
-    code: "CAT-04",
-    name: "Passives & Prototyping",
-    examples: "Resistor Kits, 830-Point Breadboards",
-    icon: Layers,
-  },
-  {
-    code: "CAT-05",
-    name: "Actuators & Motion",
-    examples: "MG996R High-Torque Metal Gear Servos",
-    icon: Zap,
-  },
-  {
-    code: "CAT-06",
-    name: "Soldering & Bench Tools",
-    examples: "Hakko FX-888D Soldering Stations",
-    icon: Wrench,
-  },
-];
-
-const WORKFLOW_STEPS = [
-  {
-    step: "01",
-    title: "Check Availability",
-    desc: "Browse components by laboratory, category, and stock count.",
-  },
-  {
-    step: "02",
-    title: "Submit Request",
-    desc: "Select components, quantities, and your return date.",
-  },
-  {
-    step: "03",
-    title: "Approval & Pickup",
-    desc: "Receive email confirmation once approved and collect at the lab counter.",
-  },
-  {
-    step: "04",
-    title: "Return Inspection",
-    desc: "Lab staff check returned items and close your loan.",
-  },
-];
-
-const FAQS = [
-  {
-    q: "Who can register for SmartLab?",
-    a: "PSG iTech students can register using the form above and verify their email to borrow equipment.",
-  },
-  {
-    q: "How do I receive confirmation for my borrow request?",
-    a: "You receive an email receipt with the approved components and due date as soon as lab staff approve your request.",
-  },
-  {
-    q: "Can student teams share equipment?",
-    a: "Yes. After signing in, create or join a project team to coordinate component loans.",
-  },
-  {
-    q: "What if an item is returned damaged?",
-    a: "Staff log damaged units during return inspection so repairs can be scheduled before reissue.",
-  },
-];
-
 export function LandingPage({ stats }: { stats: LandingStats }) {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-
   return (
     <div className="min-h-screen bg-tech-grid text-slate-900">
       {/* Top Navigation */}
@@ -151,25 +57,13 @@ export function LandingPage({ stats }: { stats: LandingStats }) {
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-6 font-mono text-xs font-bold tracking-wider text-slate-700 uppercase md:flex">
-            <a href="#register" className="hover:text-sky-700">
-              Register
-            </a>
-            <a href="#discovery" className="hover:text-sky-700">
+          <div className="flex items-center gap-2.5">
+            <a
+              href="#catalog"
+              className="hidden px-3 py-1.5 font-mono text-xs font-bold tracking-wider text-slate-700 uppercase hover:text-sky-700 sm:inline-block"
+            >
               Catalog
             </a>
-            <a href="#workflow" className="hover:text-sky-700">
-              Process
-            </a>
-            <a href="#categories" className="hover:text-sky-700">
-              Categories
-            </a>
-            <a href="#faq" className="hover:text-sky-700">
-              FAQ
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-2.5">
             <Link href="/login">
               <ActionButton variant="secondary" size="sm">
                 Sign In
@@ -177,7 +71,7 @@ export function LandingPage({ stats }: { stats: LandingStats }) {
             </Link>
             <Link href="/catalog">
               <ActionButton variant="primary" size="sm">
-                Catalog
+                Browse Lab Stock
                 <ArrowRight className="h-3.5 w-3.5" />
               </ActionButton>
             </Link>
@@ -185,31 +79,10 @@ export function LandingPage({ stats }: { stats: LandingStats }) {
         </div>
       </header>
 
-      {!stats.configured && (
-        <div className="border-b-2 border-slate-900 bg-amber-50 px-4 py-2.5">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 font-mono text-xs font-bold text-amber-950">
-            <div className="flex items-center gap-2">
-              <AlertTriangle className="h-4 w-4 text-amber-700" />
-              <span>
-                SUPABASE NOT CONFIGURED — Add credentials in <code>.env.local</code>.
-              </span>
-            </div>
-            <Link href="/setup" className="underline hover:text-sky-700">
-              Setup Guide →
-            </Link>
-          </div>
-        </div>
-      )}
-
-      {/* Centered Registration Hero */}
-      <section id="register" className="mx-auto max-w-5xl px-4 pt-10 pb-14 sm:px-6 lg:pt-14 lg:pb-18">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.32 }}
-          className="text-center"
-        >
-          <div className="mx-auto mb-2 inline-block border-2 border-slate-900 bg-white px-3.5 py-2 shadow-brutal-2">
+      {/* Centered Registration Section */}
+      <section id="register" className="mx-auto max-w-5xl px-4 pt-10 pb-12 sm:px-6 lg:pt-12">
+        <div className="text-center">
+          <div className="mx-auto inline-block border-2 border-slate-900 bg-white px-3.5 py-2 shadow-brutal-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/psgitech-logo.webp"
@@ -217,22 +90,17 @@ export function LandingPage({ stats }: { stats: LandingStats }) {
               className="h-10 w-auto object-contain sm:h-12"
             />
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.38, delay: 0.06 }}
-          className="mx-auto mt-6 w-full max-w-lg"
-        >
+        <div className="mx-auto mt-6 w-full max-w-lg">
           <StudentRegisterCard
             initialDepartments={stats.departments}
             initialConfigured={stats.configured}
             headingAs="h1"
           />
-        </motion.div>
+        </div>
 
-        {/* Live Lab Stats Strip */}
+        {/* Live Lab Stats */}
         <div className="mx-auto mt-8 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
           {[
             {
@@ -267,9 +135,9 @@ export function LandingPage({ stats }: { stats: LandingStats }) {
         </div>
       </section>
 
-      {/* Equipment Catalog Preview */}
-      <section id="discovery" className="border-t-2 border-slate-900 bg-white/80">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      {/* Equipment Catalog */}
+      <section id="catalog" className="border-t-2 border-slate-900 bg-white/85">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b-2 border-slate-900 pb-4">
             <div>
               <MonoLabel>AVAILABLE EQUIPMENT</MonoLabel>
@@ -326,104 +194,15 @@ export function LandingPage({ stats }: { stats: LandingStats }) {
           ) : (
             <BrutalCard className="p-6">
               <p className="text-sm font-medium text-slate-600">
-                Sign in or browse the catalog once the database is connected to view live component
-                availability.
+                Sign in or browse the catalog to view live laboratory component availability.
               </p>
             </BrutalCard>
           )}
         </div>
       </section>
 
-      {/* Process */}
-      <section id="workflow" className="border-y-2 border-slate-900 bg-slate-50 py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mb-8">
-            <MonoLabel>HOW IT WORKS</MonoLabel>
-            <h2 className="font-display mt-1 text-2xl font-black tracking-tight uppercase sm:text-3xl">
-              Borrowing &amp; Checkout Process
-            </h2>
-          </div>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {WORKFLOW_STEPS.map((w) => (
-              <BrutalCard key={w.step} className="p-5">
-                <span className="inline-block bg-slate-900 px-2.5 py-1 font-mono text-xs font-black text-white">
-                  {w.step}
-                </span>
-                <h3 className="mt-3 text-base font-black text-slate-950">{w.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{w.desc}</p>
-              </BrutalCard>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Categories */}
-      <section id="categories" className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <div className="mb-8">
-          <MonoLabel>CATEGORIES</MonoLabel>
-          <h2 className="font-display mt-1 text-2xl font-black tracking-tight uppercase sm:text-3xl">
-            Supported Equipment
-          </h2>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {CATEGORIES.map((cat) => {
-            const Icon = cat.icon;
-            return (
-              <BrutalCard key={cat.code} className="p-5">
-                <div className="flex items-center justify-between">
-                  <MonoLabel>{cat.code}</MonoLabel>
-                  <div className="flex h-9 w-9 items-center justify-center border-2 border-slate-900 bg-sky-50 text-sky-700">
-                    <Icon className="h-4 w-4" />
-                  </div>
-                </div>
-                <h3 className="mt-3 text-base font-black text-slate-950">{cat.name}</h3>
-                <p className="mt-1 text-xs text-slate-600">{cat.examples}</p>
-              </BrutalCard>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section id="faq" className="border-t-2 border-slate-900 bg-white/80 py-14">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <div className="mb-8 text-center">
-            <MonoLabel>FAQ</MonoLabel>
-            <h2 className="font-display mt-1 text-2xl font-black tracking-tight uppercase sm:text-3xl">
-              Frequently Asked Questions
-            </h2>
-          </div>
-          <div className="space-y-3">
-            {FAQS.map((item, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div key={item.q} className="shadow-brutal-2 border-2 border-slate-900 bg-white">
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
-                  >
-                    <span className="text-sm font-black text-slate-950">{item.q}</span>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 transition-transform ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="border-t-2 border-slate-200 px-5 py-3.5 text-xs leading-relaxed text-slate-600">
-                      {item.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       {/* Footer */}
-      <footer className="border-t-3 border-slate-900 bg-white px-4 py-8 sm:px-6">
+      <footer className="border-t-2 border-slate-900 bg-white px-4 py-6 sm:px-6">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -436,15 +215,12 @@ export function LandingPage({ stats }: { stats: LandingStats }) {
               PSG Institute of Technology and Applied Research — SmartLab
             </span>
           </div>
-          <div className="flex flex-wrap items-center gap-4 font-mono text-xs font-bold uppercase">
+          <div className="flex flex-wrap items-center gap-5 font-mono text-xs font-bold uppercase">
             <Link href="/catalog" className="text-slate-600 hover:text-sky-700">
               Catalog
             </Link>
             <Link href="/login" className="text-slate-600 hover:text-sky-700">
               Sign In
-            </Link>
-            <Link href="/register" className="text-sky-700 hover:underline">
-              Register →
             </Link>
           </div>
         </div>
