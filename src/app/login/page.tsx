@@ -63,7 +63,7 @@ function LoginForm() {
       const profileData = await profileRes.json().catch(() => null);
       if (profileRes.ok && profileData?.profile?.role === "admin") {
         await supabase.auth.signOut();
-        setError("Access denied: administrator accounts cannot sign in through this portal.");
+        setError("Invalid login credentials");
         setLoading(false);
         return;
       }
