@@ -167,12 +167,24 @@ function LoginForm() {
             </div>
 
             <div>
-              <label
-                htmlFor="password"
-                className="mb-1.5 block font-mono text-[11px] font-black tracking-wider text-slate-800 uppercase"
-              >
-                Password
-              </label>
+              <div className="mb-1.5 flex items-center justify-between gap-2">
+                <label
+                  htmlFor="password"
+                  className="block font-mono text-[11px] font-black tracking-wider text-slate-800 uppercase"
+                >
+                  Password
+                </label>
+                <Link
+                  href={
+                    email.trim()
+                      ? `/forgot-password?email=${encodeURIComponent(email.trim())}`
+                      : "/forgot-password"
+                  }
+                  className="font-mono text-[10px] font-black text-sky-700 uppercase hover:underline"
+                >
+                  Forgot Password?
+                </Link>
+              </div>
               <div className="relative">
                 <Lock className="pointer-events-none absolute top-3 left-3 h-4 w-4 text-slate-400" />
                 <input
@@ -210,13 +222,13 @@ function LoginForm() {
                       disabled={resending}
                       className="cursor-pointer border border-rose-800 bg-white px-2.5 py-1 font-mono text-[10px] font-black text-rose-900 uppercase hover:bg-rose-100 disabled:opacity-50"
                     >
-                      {resending ? "Sending..." : "Resend Verification Email"}
+                      {resending ? "Sending..." : "Resend Verification OTP"}
                     </button>
                     <Link
                       href={`/verify-email?email=${encodeURIComponent(unconfirmedEmail)}`}
                       className="font-mono text-[10px] font-black text-rose-900 uppercase underline"
                     >
-                      Open Verification Page →
+                      Enter Verification OTP →
                     </Link>
                   </div>
                 )}

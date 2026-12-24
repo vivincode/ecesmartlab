@@ -67,31 +67,63 @@ export function isCustomEmailConfigured(): boolean {
 
 export function buildVerificationEmailHtml(params: {
   recipientName?: string;
-  verificationUrl: string;
+  otpCode: string;
   email: string;
 }): string {
   const safeName = escapeHtml(params.recipientName?.trim() || "Student");
   const safeEmail = escapeHtml(params.email);
-  const safeUrl = escapeHtml(params.verificationUrl);
+  const safeOtp = escapeHtml(params.otpCode.trim());
 
   return wrapSmartLabEmailHtml(
-    "Email Verification",
-    "Verify your email address",
+    "Email Verification OTP",
+    "Confirm your email address",
     `
       <p style="font-size: 14px; line-height: 1.6; color: #334155; margin: 0 0 16px 0;">
-        Hello <strong>${safeName}</strong>, complete your SmartLab registration for
-        <strong>${safeEmail}</strong> by confirming your email address below.
+        Hello <strong>${safeName}</strong>, enter the verification code below on SmartLab to
+        confirm <strong>${safeEmail}</strong> and activate your account.
       </p>
-      <div style="margin: 22px 0;">
-        <a href="${safeUrl}" style="display: inline-block; background: #0369a1; color: #ffffff; text-decoration: none; font-family: monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 12px 22px; border: 2px solid #0f172a;">
-          Verify Email &amp; Activate Account
-        </a>
+      <div style="margin: 22px 0; text-align: center; background: #f8fafc; border: 2px solid #0f172a; padding: 18px;">
+        <div style="font-family: monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #475569; text-transform: uppercase; margin-bottom: 6px;">
+          VERIFICATION OTP CODE
+        </div>
+        <div style="font-family: monospace; font-size: 30px; font-weight: 800; letter-spacing: 0.22em; color: #0f172a;">
+          ${safeOtp}
+        </div>
       </div>
-      <p style="font-size: 12px; line-height: 1.5; color: #64748b; margin: 16px 0 6px 0;">
-        If the button does not work, copy and paste this verification link into your browser:
+      <p style="font-size: 12px; line-height: 1.5; color: #64748b; margin: 0;">
+        Do not share this code with anyone. If you did not create a SmartLab account, you can safely ignore this email.
       </p>
-      <p style="font-family: monospace; font-size: 11px; word-break: break-all; background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px; color: #0f172a;">
-        ${safeUrl}
+    `
+  );
+}
+
+export function buildPasswordResetOtpEmailHtml(params: {
+  recipientName?: string;
+  otpCode: string;
+  email: string;
+}): string {
+  const safeName = escapeHtml(params.recipientName?.trim() || "User");
+  const safeEmail = escapeHtml(params.email);
+  const safeOtp = escapeHtml(params.otpCode.trim());
+
+  return wrapSmartLabEmailHtml(
+    "Password Reset OTP",
+    "Reset your SmartLab password",
+    `
+      <p style="font-size: 14px; line-height: 1.6; color: #334155; margin: 0 0 16px 0;">
+        Hello <strong>${safeName}</strong>, we received a password reset request for
+        <strong>${safeEmail}</strong>. Enter the OTP code below to set a new password.
+      </p>
+      <div style="margin: 22px 0; text-align: center; background: #f8fafc; border: 2px solid #0f172a; padding: 18px;">
+        <div style="font-family: monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #475569; text-transform: uppercase; margin-bottom: 6px;">
+          PASSWORD RESET OTP CODE
+        </div>
+        <div style="font-family: monospace; font-size: 30px; font-weight: 800; letter-spacing: 0.22em; color: #0369a1;">
+          ${safeOtp}
+        </div>
+      </div>
+      <p style="font-size: 12px; line-height: 1.5; color: #64748b; margin: 0;">
+        This code expires shortly. If you did not request a password reset, you can safely ignore this email.
       </p>
     `
   );

@@ -4,6 +4,7 @@ import { generateCSV } from "@/lib/reports/export";
 import {
   buildBorrowReceiptEmailHtml,
   buildBorrowRequestAdminEmailHtml,
+  buildPasswordResetOtpEmailHtml,
   buildVerificationEmailHtml,
   isCustomEmailConfigured,
   isSmtpConfigured,
@@ -38,17 +39,26 @@ describe("Security Rate Limiter & CSV Formula Protection", () => {
     expect(csv).toContain('"Quote ""test"""');
   });
 
-  it("escapes user data in verification emails and detects custom mailer env vars", () => {
+  it("escapes user data in verification and password reset OTP emails and detects custom mailer env vars", () => {
     const html = buildVerificationEmailHtml({
       recipientName: '<script>alert("x")</script>Vivin',
-      verificationUrl: "https://smartlab.example/auth/callback?token_hash=abc&type=signup",
+      otpCode: "48291034",
       email: "26l271@psgitech.ac.in",
     });
 
     expect(html).not.toContain("<script>");
     expect(html).toContain("&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;Vivin");
-    expect(html).toContain("token_hash=abc&amp;type=signup");
+    expect(html).toContain("48291034");
     expect(html).toContain("PSG iTech SmartLab");
+
+    const resetHtml = buildPasswordResetOtpEmailHtml({
+      recipientName: "Vivin",
+      otpCode: "91827364",
+      email: "26l271@psgitech.ac.in",
+    });
+
+    expect(resetHtml).toContain("91827364");
+    expect(resetHtml).toContain("Password Reset OTP");
 
     const origHost = process.env.SMTP_HOST;
     const origUser = process.env.SMTP_USER;

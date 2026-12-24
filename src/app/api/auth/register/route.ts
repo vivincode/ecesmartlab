@@ -114,14 +114,13 @@ export async function POST(request: NextRequest) {
   let deliveryProvider: "smtp" | "resend" | "supabase" = "supabase";
 
   if (await hasCustomEmailTransport()) {
-    // Custom SMTP / Resend path: creates the user with email_confirmed_at = NULL without
-    // hitting Supabase's built-in 2 emails/hour cap, then sends the branded verification link.
+    // Custom SMTP / Resend path: creates the user with email_confirmed_at = NULL and sends
+    // an 8-digit OTP code (no redirect link) via the configured mailer.
     const { data: linkData, error: linkError } = await admin.auth.admin.generateLink({
       type: "signup",
       email,
       password: data.password,
       options: {
-        redirectTo: emailRedirectTo,
         data: {
           full_name: data.fullName,
           academic_id: academicId,
@@ -129,23 +128,19 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    if (linkError || !linkData?.user || !linkData.properties?.hashed_token) {
+    if (linkError || !linkData?.user || !linkData.properties?.email_otp) {
       return NextResponse.json(
-        { error: linkError?.message || "Unable to generate verification link." },
+        { error: linkError?.message || "Unable to generate verification OTP." },
         { status: 400 }
       );
     }
 
-    const verificationUrl = `${cleanOrigin}/auth/callback?token_hash=${encodeURIComponent(
-      linkData.properties.hashed_token
-    )}&type=signup&next=${encodeURIComponent("/dashboard")}`;
-
     const mailRes = await sendEmailNotification({
       to: email,
-      subject: "Verify your PSG iTech SmartLab email address",
+      subject: "PSG iTech SmartLab // Email Verification OTP",
       html: buildVerificationEmailHtml({
         recipientName: data.fullName,
-        verificationUrl,
+        otpCode: linkData.properties.email_otp,
         email,
       }),
     });

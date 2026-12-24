@@ -83,28 +83,21 @@ export async function POST(request: NextRequest) {
     const { data: linkData, error: linkError } = await admin.auth.admin.generateLink({
       type: "magiclink",
       email,
-      options: {
-        redirectTo: emailRedirectTo,
-      },
     });
 
-    if (linkError || !linkData.properties?.hashed_token) {
+    if (linkError || !linkData.properties?.email_otp) {
       return NextResponse.json(
-        { error: linkError?.message || "Unable to generate verification link." },
+        { error: linkError?.message || "Unable to generate verification OTP." },
         { status: 400 }
       );
     }
 
-    const verificationUrl = `${cleanOrigin}/auth/callback?token_hash=${encodeURIComponent(
-      linkData.properties.hashed_token
-    )}&type=magiclink&next=${encodeURIComponent("/dashboard")}`;
-
     const mailRes = await sendEmailNotification({
       to: email,
-      subject: "Verify your PSG iTech SmartLab email address",
+      subject: "PSG iTech SmartLab // Email Verification OTP",
       html: buildVerificationEmailHtml({
         recipientName: profileRow.full_name,
-        verificationUrl,
+        otpCode: linkData.properties.email_otp,
         email,
       }),
     });
@@ -121,8 +114,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       ok: true,
       deliveryProvider: mailRes.provider || "smtp",
-      message: "Verification email dispatched. Check your inbox and spam folder.",
-      emailRedirectTo,
+      message: "Verification OTP sent. Enter the code from your inbox.",
     });
   }
 
