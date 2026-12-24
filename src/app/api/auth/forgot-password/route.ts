@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
-import { createAdminSupabase } from "@/lib/supabase/server";
+import { createAdminSupabase, createServerSupabase } from "@/lib/supabase/server";
 import { isServiceRoleConfigured, isSupabaseConfigured } from "@/lib/supabase/config";
 import { checkRateLimit } from "@/lib/security/rate-limit";
 import {
@@ -56,25 +56,26 @@ export async function POST(request: NextRequest) {
     .ilike("email", email)
     .maybeSingle();
 
-  const genericOk = NextResponse.json({
-    ok: true,
-    message: "If an active account exists for this email, a password reset OTP has been sent.",
-  });
-
   if (!profileRow || !profileRow.is_active || profileRow.deleted_at) {
-    return genericOk;
-  }
-
-  const { data: linkData, error: linkError } = await admin.auth.admin.generateLink({
-    type: "recovery",
-    email,
-  });
-
-  if (linkError || !linkData?.properties?.email_otp) {
-    return genericOk;
+    return NextResponse.json(
+      { error: "No active SmartLab account found for this email address." },
+      { status: 404 }
+    );
   }
 
   if (await hasCustomEmailTransport()) {
+    const { data: linkData, error: linkError } = await admin.auth.admin.generateLink({
+      type: "recovery",
+      email,
+    });
+
+    if (linkError || !linkData?.properties?.email_otp) {
+      return NextResponse.json(
+        { error: linkError?.message || "Unable to generate password reset OTP." },
+        { status: 400 }
+      );
+    }
+
     const mailRes = await sendEmailNotification({
       to: email,
       subject: "PSG iTech SmartLab // Password Reset OTP",
@@ -91,7 +92,23 @@ export async function POST(request: NextRequest) {
         { status: 502 }
       );
     }
+
+    return NextResponse.json({
+      ok: true,
+      deliveryProvider: mailRes.provider || "smtp",
+      message: "Password reset OTP sent to your email. Check your inbox and spam folder.",
+    });
   }
 
-  return genericOk;
+  const supabase = await createServerSupabase();
+  const { error: resetErr } = await supabase.auth.resetPasswordForEmail(email);
+  if (resetErr) {
+    return NextResponse.json({ error: resetErr.message }, { status: 400 });
+  }
+
+  return NextResponse.json({
+    ok: true,
+    deliveryProvider: "supabase",
+    message: "Password reset OTP sent to your email. Check your inbox and spam folder.",
+  });
 }

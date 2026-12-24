@@ -383,7 +383,9 @@ async function resolveMailTransport(): Promise<ResolvedMailTransport | null> {
       };
     }
 
-    cachedDbTransport = { expiresAt: Date.now() + 60_000, value: resolved };
+    if (resolved) {
+      cachedDbTransport = { expiresAt: Date.now() + 60_000, value: resolved };
+    }
     return resolved;
   } catch {
     return null;
